@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/* ── Custom theme tokens ── */
+@theme {
+  --font-display: "DM Serif Display", serif;
+  --font-sans: "DM Sans", sans-serif;
+
+  --color-ink: #0c0f1a;
+  --color-paper: #f4f2ed;
+  --color-accent: #3b5bdb;
+  --color-accent-light: #748ffc;
+  --color-accent-dark: #2f4ac7;
+
+  --animate-fade-up: fadeUp 0.6s ease forwards;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-bar-fill: barFill 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Google Fonts ── */
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap");
+
+/* ── Keyframes ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes barFill {
+  from { width: 0%; }
+  to   { width: var(--bar-target); }
+}
+
+@keyframes pulseRing {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  70%  { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ── Base styles ── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+/* ── Mesh gradient background ── */
+.bg-mesh {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(at 15% 15%, rgba(59, 91, 219, 0.08) 0, transparent 50%),
+    radial-gradient(at 85% 10%, rgba(116, 143, 252, 0.06) 0, transparent 45%),
+    radial-gradient(at 55% 85%, rgba(59, 91, 219, 0.05) 0, transparent 45%);
+  min-height: 100vh;
+}
+
+/* ── Glassmorphism ── */
+.glass {
+  background: rgba(255, 255, 255, 0.60);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.glass:hover {
+  background: rgba(255, 255, 255, 0.80);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transform: translateY(-3px);
+}
+
+/* Nav glass */
+.nav-glass {
+  background: rgba(244, 242, 237, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+/* ── Skill bar glow ── */
+.bar-track {
+  height: 9px;
+  border-radius: 99px;
+  background: #e8e5df;
+  position: relative;
+  overflow: visible;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.bar-track:hover { background: #dde0f8; }
+
+.bar-inner {
+  height: 9px;
+  border-radius: 99px;
+  width: 0%;
+  transition: width 1.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s, filter 0.3s;
+}
+
+.bar-track:hover .bar-inner {
+  filter: brightness(1.12) saturate(1.15);
+  box-shadow: 0 0 16px rgba(59, 91, 219, 0.45);
+}
+
+/* ── Skill bar color variants ── */
+.bar-blue   { background: linear-gradient(90deg, #3b5bdb, #748ffc); }
+.bar-green  { background: linear-gradient(90deg, #0f9e4e, #51cf66); }
+.bar-purple { background: linear-gradient(90deg, #7048e8, #b197fc); }
+.bar-orange { background: linear-gradient(90deg, #d9480f, #ff922b); }
+.bar-red    { background: linear-gradient(90deg, #e03131, #ff6b6b); }
+.bar-teal   { background: linear-gradient(90deg, #0c8599, #22d3ee); }
+
+/* ── Tooltip ── */
+.tip-wrap { position: relative; }
+
+.tip-wrap .tip {
+  position: absolute;
+  right: 0;
+  top: -38px;
+  background: var(--color-ink);
+  color: white;
+  font-size: 0.71rem;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 0.28rem 0.7rem;
+  border-radius: 0.4rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(5px);
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 30;
+}
+
+.tip-wrap .tip::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  bottom: -5px;
+  border: 5px solid transparent;
+  border-top-color: var(--color-ink);
+}
+
+.tip-wrap:hover .tip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Level indicator dots ── */
+.lv-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.lv-expert     { background: #1e3a8a; }
+.lv-proficient { background: #3b5bdb; }
+.lv-familiar   { background: #748ffc; }
+.lv-learning   { background: #cbd5e1; }
+
+/* ── Pulse ring ── */
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: pulseRing 2s ease-out infinite;
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Nav link ── */
+.nav-link {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7280;
+  text-decoration: none;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-link:hover { color: var(--color-ink); }
+
+.nav-link.active {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* ── Animated status dot ── */
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+.status-dot {
+  animation: statusPulse 2s ease-in-out infinite;
+}
